@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers\Api;
+use App\Http\Controllers\Controller; use App\Models\Faq; use Illuminate\Http\Request;
+class FaqController extends Controller { public function index(){return Faq::where('is_active',true)->orderBy('sort_order')->get();}public function adminIndex(){return Faq::orderBy('sort_order')->get();}public function store(Request $r){return response()->json(Faq::create($r->validate(['question'=>'required|string|max:255','answer'=>'required|string','sort_order'=>'integer','is_active'=>'boolean'])),201);}public function update(Request $r,Faq $faq){$faq->update($r->validate(['question'=>'sometimes|required|string|max:255','answer'=>'sometimes|required|string','sort_order'=>'integer','is_active'=>'boolean']));return $faq->fresh();}public function destroy(Faq $faq){$faq->delete();return response()->noContent();} }
